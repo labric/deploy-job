@@ -1,0 +1,41 @@
+name: Deploy Labric job
+description: Create or update a Labric job from a repository script.
+inputs:
+  api-key:
+    description: Labric API key with read and write scopes.
+    required: true
+  job-name:
+    description: Exact name of the job to create or update.
+    required: true
+  script:
+    description: Script file path relative to the checked-out repository.
+    required: true
+  description:
+    description: Optional job description. Empty preserves an existing description.
+    required: false
+    default: ''
+  base-url:
+    description: Labric API base URL including /api. Override for development or staging.
+    required: false
+    default: https://platform.labric.co/api
+outputs:
+  job-id:
+    description: ID of the created or updated job.
+    value: ${{ steps.deploy.outputs.job-id }}
+  job-url:
+    description: URL of the created or updated job in Labric.
+    value: ${{ steps.deploy.outputs.job-url }}
+runs:
+  using: composite
+  steps:
+    - name: Deploy job
+      id: deploy
+      shell: bash
+      env:
+        LABRIC_API_KEY: ${{ inputs.api-key }}
+        JOB_NAME: ${{ inputs.job-name }}
+        SCRIPT_PATH: ${{ inputs.script }}
+        JOB_DESCRIPTION: ${{ inputs.description }}
+        BASE_URL: ${{ inputs.base-url }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: bash "$ACTION_PATH/scripts/deploy.sh"

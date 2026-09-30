@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Labric-Platforms/deploy-job-action@v1
+      - uses: labric/deploy-job-action@v1
         id: deploy
         with:
           api-key: ${{ secrets.LABRIC_API_KEY }}

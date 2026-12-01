@@ -65,6 +65,10 @@ count=$(jq -er 'if type == "array" then length else error("Expected a job list")
 
 case "$count" in
   0)
+    # Names are unique across archived jobs too, which the first lookup omits.
+    request --get --data-urlencode "name=$JOB_NAME" --data-urlencode 'archived=true' "$JOBS_URL"
+    jq -e 'type == "array" and length == 0' "$response" >/dev/null \
+      || fail 'An archived job already has this name. Restore or rename it in Labric, then deploy again.'
     jq --arg name "$JOB_NAME" '. + {name: $name}' "$payload" > "$work_dir/create.json"
     request --request POST --data-binary "@$work_dir/create.json" "$JOBS_URL"
     ;;

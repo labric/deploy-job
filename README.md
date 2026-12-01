@@ -7,7 +7,7 @@ Deploy a Python script from your repository to Labric. This Action creates a job
 1. Sign in to [Labric](https://platform.labric.co), then open **Settings > API Keys > New**. Create a key with **read and write** scopes. See [Getting an API key](https://docs.labric.co/welcome#getting-an-api-key).
 2. In your GitHub repository, open **Settings > Secrets and variables > Actions > New repository secret**. Name the secret `LABRIC_API_KEY` and paste your Labric API key as its value. See [Creating repository secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets#creating-secrets-for-a-repository).
 
-For shared deployments, create the key under a dedicated service user so deployments are attributed to that account.
+For shared deployments, create the key under a dedicated service user so deployments are attributed to that account. The key's user needs edit access to an existing job to deploy to it, and a job with a trigger runs as that user after a deployment.
 
 ## Usage
 
@@ -66,7 +66,7 @@ Use one deployment step per job. The example's `paths` filter controls the whole
 | `job-id` | ID of the created or updated job. | `${{ steps.deploy.outputs.job-id }}` |
 | `job-url` | Link to the job in Labric. | `${{ steps.deploy.outputs.job-url }}` |
 
-The Action finds the job by name and creates it or updates its script and optional description. Manage triggers and parameters in Labric. Updates use Labric's script versioning, including when the uploaded script is unchanged. A failed deployment fails the workflow step.
+The Action finds the job by name and creates it or updates its script and optional description. Manage triggers, parameters, category, and network access in Labric. A job the Action creates starts with restricted network access, so a script that calls an external host needs its network access changed in Labric after the first deployment. If an archived job already has the name, the deployment fails until that job is restored or renamed. Updates use Labric's script versioning, including when the uploaded script is unchanged. A failed deployment fails the workflow step.
 
 For staging or a dev slot, set `base-url` to that environment's API URL. HTTP is supported for local development. Job links use the selected environment. A localhost dev slot requires a runner on the development machine; GitHub-hosted runners cannot reach it.
 

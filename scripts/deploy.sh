@@ -54,9 +54,17 @@ request() {
 }
 
 # Read the file directly to preserve trailing newlines and avoid shell argument limits.
+# Empty settings are left out so the job keeps its current values.
 jq -n --rawfile code "$SCRIPT_PATH" \
   --arg description "${JOB_DESCRIPTION:-}" \
-  '{code: $code} + (if $description == "" then {} else {description: $description} end)' \
+  --arg category "${JOB_CATEGORY:-}" \
+  --arg network_access "${JOB_NETWORK_ACCESS:-}" \
+  --arg allowed_domains "${JOB_ALLOWED_DOMAINS:-}" \
+  '{code: $code}
+    + ({description: $description, category: $category, network_access: $network_access}
+      | with_entries(select(.value != "")))
+    + ([$allowed_domains | splits("[,\\s]+") | select(. != "")]
+      | if length > 0 then {network_allowed_domains: .} else {} end)' \
   > "$payload"
 
 request --get --data-urlencode "name=$JOB_NAME" "$JOBS_URL"

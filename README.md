@@ -59,6 +59,9 @@ Use one deployment step per job. The example's `paths` filter controls the whole
 | `job-name` | Yes | Exact job name within the key's organization. Surrounding whitespace is trimmed. |
 | `script` | Yes | Script file path relative to the checked-out repository, or an absolute path. |
 | `description` | No | Nonempty text replaces the description. Empty or omitted preserves an existing description; clearing it is not supported. |
+| `category` | No | `read_only` or `write`. Empty or omitted preserves the current category. |
+| `network-access` | No | `restricted` or `unrestricted`. Empty or omitted preserves the current setting. A new job defaults to `restricted`. |
+| `allowed-domains` | No | Domains a restricted job may reach beyond the organization's, separated by commas or newlines, such as `api.example.com, *.example.org`. Replaces the job's list. Empty or omitted preserves it; clearing it is not supported. |
 | `base-url` | No | Labric API URL, including `/api`. Defaults to `https://platform.labric.co/api`. |
 
 | Output | Meaning | Access in later steps |
@@ -66,7 +69,7 @@ Use one deployment step per job. The example's `paths` filter controls the whole
 | `job-id` | ID of the created or updated job. | `${{ steps.deploy.outputs.job-id }}` |
 | `job-url` | Link to the job in Labric. | `${{ steps.deploy.outputs.job-url }}` |
 
-The Action finds the job by name and creates it or updates its script and optional description. Manage triggers, parameters, category, and network access in Labric. A job the Action creates starts with restricted network access, so a script that calls an external host needs its network access changed in Labric after the first deployment. If an archived job already has the name, the deployment fails until that job is restored or renamed. Updates use Labric's script versioning, including when the uploaded script is unchanged. A failed deployment fails the workflow step.
+The Action finds the job by name and creates it or updates its script and any optional inputs you set. An input you set is applied on every deployment, so it overwrites a change made in Labric. Manage triggers and parameters in Labric. A job the Action creates starts with restricted network access, so a script that calls an external host needs `allowed-domains` or `network-access` set. If an archived job already has the name, the deployment fails until that job is restored or renamed. Updates use Labric's script versioning, including when the uploaded script is unchanged. A failed deployment fails the workflow step.
 
 For staging or a dev slot, set `base-url` to that environment's API URL. HTTP is supported for local development. Job links use the selected environment. A localhost dev slot requires a runner on the development machine; GitHub-hosted runners cannot reach it.
 

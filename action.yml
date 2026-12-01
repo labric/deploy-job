@@ -14,6 +14,18 @@ inputs:
     description: Optional job description. Empty preserves an existing description.
     required: false
     default: ''
+  category:
+    description: Job category, read_only or write. Empty preserves the current category.
+    required: false
+    default: ''
+  network-access:
+    description: Network access, restricted or unrestricted. Empty preserves the current setting.
+    required: false
+    default: ''
+  allowed-domains:
+    description: Domains a restricted job may reach, separated by commas or newlines. Replaces the current list. Empty preserves it.
+    required: false
+    default: ''
   base-url:
     description: Labric API base URL including /api. Override for development or staging.
     required: false
@@ -36,6 +48,9 @@ runs:
         JOB_NAME: ${{ inputs.job-name }}
         SCRIPT_PATH: ${{ inputs.script }}
         JOB_DESCRIPTION: ${{ inputs.description }}
+        JOB_CATEGORY: ${{ inputs.category }}
+        JOB_NETWORK_ACCESS: ${{ inputs.network-access }}
+        JOB_ALLOWED_DOMAINS: ${{ inputs.allowed-domains }}
         BASE_URL: ${{ inputs.base-url }}
         ACTION_PATH: ${{ github.action_path }}
       run: bash "$ACTION_PATH/scripts/deploy.sh"

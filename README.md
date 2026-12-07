@@ -62,6 +62,7 @@ Use one deployment step per job. The example's `paths` filter controls the whole
 | `category` | No | `read_only` or `write`. Empty or omitted preserves the current category. |
 | `network-access` | No | `restricted` or `unrestricted`. Empty or omitted preserves the current setting. A new job defaults to `restricted`. |
 | `allowed-domains` | No | Domains a restricted job may reach beyond the organization's, separated by commas or newlines, such as `api.example.com, *.example.org`. Replaces the job's list. Empty or omitted preserves it; clearing it is not supported. |
+| `sandbox-size` | No | `standard` (2 vCPUs, 2 GiB of memory) or `large` (8 vCPUs, 8 GiB). Empty or omitted preserves the current size. A new job defaults to `standard`. |
 | `base-url` | No | Labric API URL, including `/api`. Defaults to `https://platform.labric.co/api`. |
 
 | Output | Meaning | Access in later steps |

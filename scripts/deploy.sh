@@ -60,8 +60,10 @@ jq -n --rawfile code "$SCRIPT_PATH" \
   --arg category "${JOB_CATEGORY:-}" \
   --arg network_access "${JOB_NETWORK_ACCESS:-}" \
   --arg allowed_domains "${JOB_ALLOWED_DOMAINS:-}" \
+  --arg sandbox_size "${JOB_SANDBOX_SIZE:-}" \
   '{code: $code}
-    + ({description: $description, category: $category, network_access: $network_access}
+    + ({description: $description, category: $category, network_access: $network_access,
+        sandbox_size: $sandbox_size}
       | with_entries(select(.value != "")))
     + ([$allowed_domains | splits("[,\\s]+") | select(. != "")]
       | if length > 0 then {network_allowed_domains: .} else {} end)' \

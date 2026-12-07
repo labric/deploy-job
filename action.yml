@@ -26,6 +26,10 @@ inputs:
     description: Domains a restricted job may reach, separated by commas or newlines. Replaces the current list. Empty preserves it.
     required: false
     default: ''
+  sandbox-size:
+    description: Sandbox size, standard (2 vCPUs, 2 GiB of memory) or large (8 vCPUs, 8 GiB). Empty preserves the current size.
+    required: false
+    default: ''
   base-url:
     description: Labric API base URL including /api. Override for development or staging.
     required: false
@@ -51,6 +55,7 @@ runs:
         JOB_CATEGORY: ${{ inputs.category }}
         JOB_NETWORK_ACCESS: ${{ inputs.network-access }}
         JOB_ALLOWED_DOMAINS: ${{ inputs.allowed-domains }}
+        JOB_SANDBOX_SIZE: ${{ inputs.sandbox-size }}
         BASE_URL: ${{ inputs.base-url }}
         ACTION_PATH: ${{ github.action_path }}
       run: bash "$ACTION_PATH/scripts/deploy.sh"
